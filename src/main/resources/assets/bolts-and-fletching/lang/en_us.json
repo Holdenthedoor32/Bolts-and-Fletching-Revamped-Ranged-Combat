@@ -1,0 +1,15 @@
+{
+  "item.bolts-and-fletching.example_bow": "Example Bow",
+  "container.fletching": "Fletching Table",
+  "item.bolts-and-fletching.diamond_nugget": "Diamond Nugget",
+
+  "item.bolts-and-fletching.iron_arrowhead_fragment": "Iron Arrowhead Fragment",
+  "item.bolts-and-fletching.diamond_arrowhead_fragment": "Diamond Arrowhead Fragment",
+  "item.bolts-and-fletching.flint_arrowhead": "Flint Arrowhead",
+  "item.bolts-and-fletching.iron_broad_arrowhead": "Iron Broad Arrowhead",
+  "item.bolts-and-fletching.iron_bodkin_arrowhead": "Iron Bodkin Arrowhead",
+  "item.bolts-and-fletching.iron_swallowtail_arrowhead": "Iron Swallowtail Arrowhead",
+  "item.bolts-and-fletching.diamond_broad_arrowhead": "Diamond Broad Arrowhead",
+  "item.bolts-and-fletching.diamond_bodkin_arrowhead": "Diamond Bodkin Arrowhead",
+  "item.bolts-and-fletching.diamond_swallowtail_arrowhead": "Diamond Swallowtail Arrowhead"
+}

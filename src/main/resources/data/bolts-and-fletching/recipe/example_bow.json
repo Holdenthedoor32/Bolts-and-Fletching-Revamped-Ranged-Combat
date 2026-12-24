@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " #o",
+    "# o",
+    " #o"
+  ],
+  "key": {
+    "#": {"item": "minecraft:stick"},
+    "o": {"item": "minecraft:string"}
+  },
+  "result": {
+    "id": "bolts-and-fletching:example_bow"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "o",
+    "z"
+  ],
+  "key": {
+    "#": {"item": "bolts-and-fletching:flint_arrowhead"},
+    "o": {"item": "minecraft:stick"},
+    "z": {"item": "minecraft:feather"}
+  },
+  "result": {
+    "id": "minecraft:arrow",
+    "count": 4
+  }
+}

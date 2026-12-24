@@ -1,9 +1,15 @@
 package holdenthedoor.boltsfletching;
 
+import holdenthedoor.boltsfletching.menu.FletchingMenu;
+import holdenthedoor.boltsfletching.recipe.ModRecipes;
 import net.fabricmc.api.ModInitializer;
-
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.level.block.Blocks;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,13 +23,33 @@ public class BoltsAndFletching implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
+
+		// Initialize all modded items.
+		ModBlocks.initialize();
+		ModItems.initialize();
+		ModRecipes.register();
+
+		// Detect if the player is clicking on the Fletching Table
+		UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
+			if (level.getBlockState(hitResult.getBlockPos()).is(Blocks.FLETCHING_TABLE)) {
+				if (!level.isClientSide) {
+					player.openMenu(new SimpleMenuProvider(
+							(containerId, playerInventory, p) -> new FletchingMenu(
+									containerId,
+									playerInventory,
+									ContainerLevelAccess.create(level, hitResult.getBlockPos())
+							),
+							Component.translatable("container.fletching")
+					));
+				}
+				return InteractionResult.SUCCESS;
+			}
+			return InteractionResult.PASS;
+		});
 
 		LOGGER.info("Hello Fabric world!");
-	}
 
+	}
 	public static ResourceLocation id(String path) {
 		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
 	}

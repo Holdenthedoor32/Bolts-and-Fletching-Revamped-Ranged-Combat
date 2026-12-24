@@ -1,0 +1,10 @@
+{
+  "type": "bolts-and-fletching:fletching",
+  "ingredient": [{
+    "item": "bolts-and-fletching:diamond_nugget"
+  }],
+  "result": {
+    "id": "bolts-and-fletching:diamond_arrowhead_fragment",
+    "count": 1
+  }
+}

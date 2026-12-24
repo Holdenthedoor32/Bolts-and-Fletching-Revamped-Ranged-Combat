@@ -1,0 +1,10 @@
+{
+  "type": "bolts-and-fletching:fletching",
+  "ingredient": [{
+    "item": "minecraft:flint"
+  }],
+  "result": {
+    "id": "bolts-and-fletching:flint_arrowhead",
+    "count": 1
+  }
+}
