@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    " # ",
     "###",
-    "# #"
+    " ##",
+    "  #"
   ],
   "key": {
     "#": {"item": "bolts-and-fletching:iron_arrowhead_fragment"}

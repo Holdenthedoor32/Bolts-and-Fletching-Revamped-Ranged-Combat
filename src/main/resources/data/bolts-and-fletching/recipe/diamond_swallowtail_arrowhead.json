@@ -1,8 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
+    " # ",
     "# #",
-    "###"
+    "# #"
   ],
   "key": {
     "#": {"item": "bolts-and-fletching:diamond_arrowhead_fragment"}
