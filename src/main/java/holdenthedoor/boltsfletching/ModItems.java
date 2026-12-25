@@ -43,15 +43,42 @@ public class ModItems {
             "short_bow"
     );
 
+    // Determines how fast the bow starts to shake
     public static int getShakeThreshold(Item item) {
         if (item == SHORT_BOW) {
             return 80; // 4 seconds
         } else if (item == RECURVE_BOW) {
-            return 88; // 4.4 seconds
+            return 80; // 4 seconds
         } else if (item == LONG_BOW) {
-            return 88; // 4.4 seconds
+            return 80; // 4 seconds
         }
         return -1;
+    }
+
+    /*-------- ALL BOW STATS CHANGE HERE --------*/
+    public record BowStats(
+            int critTicks,             // Ticks to reach 100% full draw & crit (Vanilla = 20)
+            int shakeThreshold,        // Ticks held before overdraw shake & fatigue begin (0 = disabled)
+            float maxVelocity,         // Velocity multiplier at full draw (Vanilla = 3.0F)
+            double bonusBaseDamage,    // Flat damage added to arrow's base damage before velocity (Vanilla = 0.0F)
+            float inaccuracy,          // Spread/bloom in degrees (Vanilla = 1.0F; lower = more accurate)
+            float maxFatigueSpread,    // Max extra inaccuracy added at full overdraw fatigue
+            float releasePitch,        // Sound pitch modifier when fired (Vanilla = 1.0F)
+            float drawSpeedMultiplier, // Movement penalty when holding a bow, (Vanilla = 0.2F, 20% movement)
+            float airDrag,             // Air drag on the arrow (Vanilla = 0.99F (1% air drag))
+            float waterDrag            // Water drag on the arrow (Vanilla = 0.6F (40% water drag))
+    ) {}
+
+    public static final BowStats DEFAULT_BOW_STATS = new BowStats(20, 60, 3.0F, 0.0, 1.0F, 1.0F, 1.0F, 0.2F, 0.99F, 0.6F);
+    public static final BowStats SHORT_BOW_STATS   = new BowStats(14, 0, 2.0F, -0.5, 1.375F, 1.0F, 1.4F, .99F, 0.90F, 0.4F);
+    public static final BowStats RECURVE_BOW_STATS = new BowStats(23, 60, 2.8F, 0.5, 1.15F, 15.0F, 1.0F, 0.33F, 0.96F, 0.6F);
+    public static final BowStats LONG_BOW_STATS    = new BowStats(40, 50, 3.5F, 1.0, 0.875F, 15.0F, 0.6F, 0.125F, 0.995F, 0.85F);
+
+    public static BowStats getBowStats(Item item) {
+        if (item == SHORT_BOW)   return SHORT_BOW_STATS;
+        if (item == RECURVE_BOW) return RECURVE_BOW_STATS;
+        if (item == LONG_BOW)    return LONG_BOW_STATS;
+        return DEFAULT_BOW_STATS;
     }
 
     /*-------- Arrowhead Types --------*/

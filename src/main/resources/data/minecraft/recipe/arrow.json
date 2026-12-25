@@ -2,13 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "#",
-    "o",
-    "z"
+    "o"
   ],
   "key": {
     "#": {"item": "bolts-and-fletching:flint_arrowhead"},
-    "o": {"item": "minecraft:stick"},
-    "z": {"item": "minecraft:feather"}
+    "o": {"item": "minecraft:stick"}
   },
   "result": {
     "id": "minecraft:arrow",

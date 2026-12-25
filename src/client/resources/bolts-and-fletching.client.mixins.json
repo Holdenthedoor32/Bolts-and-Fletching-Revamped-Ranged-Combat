@@ -5,7 +5,9 @@
 	"client": [
 		"ExampleClientMixin",
 		"AbstractClientPlayerMixin",
-		"ItemInHandRendererMixin"
+		"ItemInHandRendererMixin",
+		"ArrowRendererMixin",
+		"LocalPlayerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

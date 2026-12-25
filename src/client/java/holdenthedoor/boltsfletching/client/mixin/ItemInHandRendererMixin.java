@@ -8,11 +8,14 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -20,6 +23,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Environment(EnvType.CLIENT)
 @Mixin(ItemInHandRenderer.class)
 public class ItemInHandRendererMixin {
+
+    @Unique
+    private boolean hasPlayedCritSound = false;
 
     @Inject(
             method = "renderArmWithItem",
@@ -46,19 +52,25 @@ public class ItemInHandRendererMixin {
             CallbackInfo ci
     ) {
         if (!player.isUsingItem() || player.getUseItem() != stack) {
+            if (!player.isUsingItem()) {
+                this.hasPlayedCritSound = false;
+            }
             return;
         }
 
         Item item = stack.getItem();
         int thresholdTicks = ModItems.getShakeThreshold(item);
+        int critTicks = ModItems.getBowStats(item).critTicks();
+        float heldTicks = player.getTicksUsingItem() + partialTicks;
+
+        if (item instanceof BowItem && critTicks > 0 && heldTicks >= critTicks && !this.hasPlayedCritSound) {
+            player.playSound(SoundEvents.ARROW_HIT_PLAYER, 0.5F, 1.0F);
+            this.hasPlayedCritSound = true;
+        }
 
         if (thresholdTicks > 0) {
-            // Add partialTicks so the shake animates smoothly at high FPS instead of stepping at 20 TPS
-            float heldTicks = player.getTicksUsingItem() + partialTicks;
-
             if (heldTicks > thresholdTicks) {
                 float overdrawTicks = heldTicks - thresholdTicks;
-                // Ramps up intensity over 3 seconds (60 ticks), capped at 1.0
                 float intensity = Mth.clamp(overdrawTicks / 60.0F, 0.0F, 1.0F);
 
                 float shakeX = Mth.sin(heldTicks * 1.7F) * 0.02F * intensity;

@@ -18,7 +18,7 @@ public abstract class ArrowMixin extends AbstractArrow {
     @Inject(method = "<init>*", at = @At("RETURN"))
     private void setCrudeArrowDamage(CallbackInfo ci) {
         if (this.getPickupItemStackOrigin().is(Items.ARROW)) {
-            this.setBaseDamage(0.5);
+            this.setBaseDamage(2);
         }
     }
 }

@@ -3,9 +3,10 @@
   "package": "holdenthedoor.boltsfletching.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ArrowDragMixin",
     "ArrowMixin",
-    "ExampleMixin",
-    "BowMixin"
+    "BowMixin",
+    "ExampleMixin"
   ],
   "injectors": {
     "defaultRequire": 1
