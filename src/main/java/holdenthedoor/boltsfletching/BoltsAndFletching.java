@@ -1,5 +1,6 @@
 package holdenthedoor.boltsfletching;
 
+import holdenthedoor.boltsfletching.entity.ModEntities;
 import holdenthedoor.boltsfletching.menu.FletchingMenu;
 import holdenthedoor.boltsfletching.recipe.ModRecipes;
 import net.fabricmc.api.ModInitializer;
@@ -28,6 +29,7 @@ public class BoltsAndFletching implements ModInitializer {
 		ModBlocks.initialize();
 		ModItems.initialize();
 		ModRecipes.register();
+		ModEntities.initialize();
 
 		// Detect if the player is clicking on the Fletching Table
 		UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {

@@ -29,7 +29,7 @@ public abstract class AbstractClientPlayerMixin extends Player {
     @Inject(method = "getFieldOfViewModifier", at = @At(value = "TAIL"), locals = LocalCapture.CAPTURE_FAILSOFT, cancellable = true)
     private void getFovMultiplierMixin(CallbackInfoReturnable<Float> info, float f) {
         Item item = this.getUseItem().getItem();
-        if (this.isUsingItem() && (item == ModItems.EXAMPLE_BOW)) {
+        if (this.isUsingItem() && (item == ModItems.RECURVE_BOW || item == ModItems.LONG_BOW || item == ModItems.SHORT_BOW)) {
             int i = this.getTicksUsingItem();
             float g;
             g = (float) i / 12.0F;

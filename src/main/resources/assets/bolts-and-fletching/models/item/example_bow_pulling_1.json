@@ -1,6 +1,0 @@
-{
-  "parent": "bolts-and-fletching:item/example_bow",
-  "textures": {
-    "layer0": "bolts-and-fletching:item/example_bow_pulling_1"
-  }
-}

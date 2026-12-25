@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "bolts-and-fletching:item/diamond_swallowtail_arrow"
+  }
+}

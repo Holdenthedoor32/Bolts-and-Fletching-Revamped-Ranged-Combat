@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##o",
+    "x o",
+    "##o"
+  ],
+  "key": {
+    "#": {"item": "minecraft:stick"},
+    "o": {"item": "minecraft:string"},
+    "x": {"item": "minecraft:iron_ingot"}
+
+  },
+  "result": {
+    "id": "bolts-and-fletching:long_bow"
+  }
+}

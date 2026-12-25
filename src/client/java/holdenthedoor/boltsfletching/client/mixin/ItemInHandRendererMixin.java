@@ -1,0 +1,73 @@
+package holdenthedoor.boltsfletching.client.mixin;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import holdenthedoor.boltsfletching.ModItems;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Environment(EnvType.CLIENT)
+@Mixin(ItemInHandRenderer.class)
+public class ItemInHandRendererMixin {
+
+    @Inject(
+            method = "renderArmWithItem",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;" +
+                            "renderItem(Lnet/minecraft/world/entity/LivingEntity;" +
+                            "Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/" +
+                            "world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;" +
+                            "Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+            )
+    )
+    private void applyBowShake(
+            AbstractClientPlayer player,
+            float partialTicks,
+            float pitch,
+            InteractionHand hand,
+            float swingProgress,
+            ItemStack stack,
+            float equippedProgress,
+            PoseStack poseStack,
+            MultiBufferSource buffer,
+            int combinedLight,
+            CallbackInfo ci
+    ) {
+        if (!player.isUsingItem() || player.getUseItem() != stack) {
+            return;
+        }
+
+        Item item = stack.getItem();
+        int thresholdTicks = ModItems.getShakeThreshold(item);
+
+        if (thresholdTicks > 0) {
+            // Add partialTicks so the shake animates smoothly at high FPS instead of stepping at 20 TPS
+            float heldTicks = player.getTicksUsingItem() + partialTicks;
+
+            if (heldTicks > thresholdTicks) {
+                float overdrawTicks = heldTicks - thresholdTicks;
+                // Ramps up intensity over 3 seconds (60 ticks), capped at 1.0
+                float intensity = Mth.clamp(overdrawTicks / 60.0F, 0.0F, 1.0F);
+
+                float shakeX = Mth.sin(heldTicks * 1.7F) * 0.02F * intensity;
+                float shakeY = Mth.cos(heldTicks * 2.3F) * 0.02F * intensity;
+                float rollDegrees = Mth.sin(heldTicks * 1.3F) * 2.5F * intensity;
+
+                poseStack.translate(shakeX, shakeY, 0.0F);
+                poseStack.mulPose(Axis.ZP.rotationDegrees(rollDegrees));
+            }
+        }
+    }
+}
