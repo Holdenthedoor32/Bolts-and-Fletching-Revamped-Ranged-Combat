@@ -132,7 +132,7 @@ public class BowMixin {
             }
 
             if (arrow instanceof ArrowDragHolder dragHolder) {
-                dragHolder.boltsfletching$setCustomDrag(stats.airDrag(), stats.waterDrag());
+                dragHolder.boltsfletching$setCustomDrag(stats.airDrag(), stats.waterDrag(), stats.maxVelocity(), stats.velocityDamageExponent());
             }
         }
     }

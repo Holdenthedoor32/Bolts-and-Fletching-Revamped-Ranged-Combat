@@ -59,7 +59,7 @@ public class ItemInHandRendererMixin {
         }
 
         Item item = stack.getItem();
-        int thresholdTicks = ModItems.getShakeThreshold(item);
+        int thresholdTicks = ModItems.getBowStats(item).shakeThreshold();
         int critTicks = ModItems.getBowStats(item).critTicks();
         float heldTicks = player.getTicksUsingItem() + partialTicks;
 

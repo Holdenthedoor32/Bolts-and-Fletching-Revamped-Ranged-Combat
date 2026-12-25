@@ -32,7 +32,7 @@ public abstract class AbstractClientPlayerMixin extends Player {
         if (this.isUsingItem() && (item == ModItems.RECURVE_BOW || item == ModItems.LONG_BOW || item == ModItems.SHORT_BOW)) {
             int i = this.getTicksUsingItem();
             float g;
-            g = (float) i / 12.0F;
+            g = (float) i / (float) ModItems.getBowStats(item).critTicks();
             if (g > 1.0F) {
                 g = 1.0F;
             } else {
