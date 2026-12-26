@@ -1,21 +1,38 @@
 package holdenthedoor.boltsfletching.entity;
 
+import holdenthedoor.boltsfletching.ModItems;
 import holdenthedoor.boltsfletching.arrow.ArrowStats;
 import holdenthedoor.boltsfletching.arrow.CustomArrowItem;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 
 public class CustomArrowEntity extends AbstractArrow {
+
+    public static final ResourceKey<DamageType> BODKIN_ARROW_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("bolts-and-fletching", "bodkin_arrow"));
+
     private static final EntityDataAccessor<ItemStack> DATA_ITEM_STACK =
             SynchedEntityData.defineId(CustomArrowEntity.class, EntityDataSerializers.ITEM_STACK);
 
@@ -78,6 +95,80 @@ public class CustomArrowEntity extends AbstractArrow {
     }
 
     @Override
+    protected void onHitEntity(EntityHitResult result) {
+        Item arrowItem = this.getSyncedItemStack().getItem();
+        Entity target = result.getEntity();
+
+        boolean isSwallowtail = arrowItem == ModItems.IRON_SWALLOWTAIL_ARROW
+                || arrowItem == ModItems.DIAMOND_SWALLOWTAIL_ARROW;
+        boolean isBodkin = arrowItem == ModItems.IRON_BODKIN_ARROW
+                || arrowItem == ModItems.DIAMOND_BODKIN_ARROW;
+        boolean isBroadhead = arrowItem == ModItems.IRON_BROAD_ARROW
+                || arrowItem == ModItems.DIAMOND_BROAD_ARROW;
+
+        // 1. Bodkin Arrow: Bypasses armor using your custom DamageType
+        if (isBodkin) {
+            double speed = this.getDeltaMovement().length();
+            float damage = (float) Mth.clamp(speed * this.getBaseDamage(), 0.0, Integer.MAX_VALUE);
+            if (this.isCritArrow()) {
+                damage += this.random.nextInt((int) (damage / 2.0F + 2.0F));
+            }
+
+            Entity shooter = this.getOwner();
+            DamageSource bodkinSource = new DamageSource(
+                    this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(BODKIN_ARROW_DAMAGE),
+                    this,
+                    shooter != null ? shooter : this
+            );
+
+            if (target.hurt(bodkinSource, damage)) {
+                if (target instanceof LivingEntity livingTarget) {
+                    if (!this.level().isClientSide) {
+                        livingTarget.setArrowCount(livingTarget.getArrowCount() + 1);
+                    }
+                    this.doPostHurtEffects(livingTarget);
+                }
+                this.playSound(this.getDefaultHitGroundSoundEvent(), 1.0F, 1.2F / (this.random.nextFloat() * 0.2F + 0.9F));
+                if (this.getPierceLevel() <= 0) {
+                    this.discard();
+                }
+            } else {
+                this.setDeltaMovement(this.getDeltaMovement().scale(-0.1));
+                this.setYRot(this.getYRot() + 180.0F);
+                this.yRotO += 180.0F;
+                if (!this.level().isClientSide && this.getDeltaMovement().lengthSqr() < 1.0E-7) {
+                    if (this.pickup == AbstractArrow.Pickup.ALLOWED) {
+                        this.spawnAtLocation(this.getPickupItem(), 0.1F);
+                    }
+                    this.discard();
+                }
+            }
+            return;
+        }
+
+        // 2. Swallowtail Arrow( +6 flat damage against Animals and WaterAnimals) & Broadhead (+2 vs Unarmored Mobs)
+        double originalBaseDamage = this.getBaseDamage();
+        double bonusDamage = 0.0;
+
+        if (isSwallowtail && (target instanceof Animal || target instanceof WaterAnimal)) {
+            bonusDamage = 5.0;
+        } else if (isBroadhead && target instanceof LivingEntity livingTarget && livingTarget.getArmorValue() <= 0) {
+            bonusDamage = 2.5;
+        }
+
+        if (bonusDamage > 0.0) {
+            double speed = this.getDeltaMovement().length();
+            if (speed > 0.0) {
+                this.setBaseDamage(originalBaseDamage + (bonusDamage / speed));
+            }
+        }
+
+        super.onHitEntity(result);
+        this.setBaseDamage(originalBaseDamage);
+    }
+
+
+    @Override
     protected void onHit(HitResult result) {
         super.onHit(result);
         if (this.getSyncedItemStack().getItem() instanceof CustomArrowItem customArrow) {
@@ -89,7 +180,7 @@ public class CustomArrowEntity extends AbstractArrow {
     }
 
     @Override
-    protected ItemStack getDefaultPickupItem() {
+    protected @NotNull ItemStack getDefaultPickupItem() {
         ItemStack synced = this.getSyncedItemStack();
         return synced.isEmpty() ? new ItemStack(Items.ARROW) : synced.copyWithCount(1);
     }

@@ -6,6 +6,7 @@ import holdenthedoor.boltsfletching.ModItems.BowStats;
 import holdenthedoor.boltsfletching.entity.ArrowDragHolder;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.BowItem;
@@ -68,6 +69,12 @@ public class BowMixin {
             @Local(argsOnly = true) int timeLeft
     ) {
         BowStats stats = ModItems.getBowStats(stack.getItem());
+
+        // If on horseback, accuracy is 100%
+        if (stats.mountedBonusDamage() != 0.0 && entity.getVehicle() instanceof AbstractHorse) {
+            return 0.0F;
+        }
+
         float inaccuracy = stats.inaccuracy();
 
         int thresholdTicks = stats.shakeThreshold();
@@ -95,7 +102,7 @@ public class BowMixin {
         return originalPitch * ModItems.getBowStats(stack.getItem()).releasePitch();
     }
 
-    // 5. Bonus base damage + custom air/water drag applied to the spawned arrow entity
+    // 5. Bonus base damage + mounted bonus damage + custom air/water drag applied to the spawned arrow entity
     @Unique
     private static final ThreadLocal<ItemStack> CURRENT_BOW = ThreadLocal.withInitial(() -> ItemStack.EMPTY);
 
@@ -127,8 +134,13 @@ public class BowMixin {
             ItemStack bowStack = CURRENT_BOW.get();
             BowStats stats = ModItems.getBowStats(bowStack.getItem());
 
-            if (stats.bonusBaseDamage() != 0.0) {
-                arrow.setBaseDamage(arrow.getBaseDamage() + stats.bonusBaseDamage());
+            double totalBonusDamage = stats.bonusBaseDamage();
+            if (stats.mountedBonusDamage() != 0.0 && shooter.getVehicle() instanceof AbstractHorse) {
+                totalBonusDamage += stats.mountedBonusDamage();
+            }
+
+            if (totalBonusDamage != 0.0) {
+                arrow.setBaseDamage(arrow.getBaseDamage() + totalBonusDamage);
             }
 
             if (arrow instanceof ArrowDragHolder dragHolder) {

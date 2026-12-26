@@ -55,13 +55,14 @@ public class ModItems {
             float drawSpeedMultiplier,    // Movement penalty when holding a bow, (Vanilla = 0.2F, 20% movement)
             float airDrag,                // Air drag on the arrow (Vanilla = 0.99F (1% air drag))
             float waterDrag,              // Water drag on the arrow (Vanilla = 0.6F (40% water drag))
-            float velocityDamageExponent  // Changes the arrow drop-off damage when it slows in velocity (Vanilla = 1.0F, <1 = less damage drop-off)
+            float velocityDamageExponent, // Changes the arrow drop-off damage when it slows in velocity (Vanilla = 1.0F, <1 = less damage drop-off)
+            double mountedBonusDamage     // Adds bonus damage when on horseback (Vanilla = 0.0F)
     ) {}
 
-    public static final BowStats DEFAULT_BOW_STATS = new BowStats(20, 60, 3.0F, 0.0, 1.0F, 1.0F, 1.0F, 0.2F, 0.99F, 0.6F, 1.0F);
-    public static final BowStats SHORT_BOW_STATS   = new BowStats(13, 0, 2.0F,  0, 1.375F, 0.0F, 1.4F, .775F, 0.91F, 0.4F, 0.5F);
-    public static final BowStats RECURVE_BOW_STATS = new BowStats(22, 50, 2.8F, 0.5, 0.95F, 15.0F, 1.1F, 0.325F, 0.96F, 0.6F, 1.0F);
-    public static final BowStats LONG_BOW_STATS    = new BowStats(38, 65, 3.5F, 1.0, 0.6F, 15.0F, 0.6F, 0.125F, 0.995F, 0.85F, 1.0F);
+    public static final BowStats DEFAULT_BOW_STATS = new BowStats(20, 60, 3.0F, 0.0, 1.0F, 1.0F, 1.0F, 0.2F, 0.99F, 0.6F, 1.0F, 0.0);
+    public static final BowStats SHORT_BOW_STATS   = new BowStats(13, 0, 2.15F,  0.5, 1.375F, 0.0F, 1.5F, .775F, 0.92F, 0.4F, 0.25F, 0.0);
+    public static final BowStats RECURVE_BOW_STATS = new BowStats(22, 50, 2.8F, 0.5, 0.95F, 15.0F, 1.1F, 0.325F, 0.96F, 0.6F, 1.0F, 1.5);
+    public static final BowStats LONG_BOW_STATS    = new BowStats(38, 65, 3.5F, 0.0, 0.6F, 15.0F, 0.6F, 0.125F, 0.995F, 0.85F, 1.0F, 0.0);
 
     public static BowStats getBowStats(Item item) {
         if (item == SHORT_BOW)   return SHORT_BOW_STATS;

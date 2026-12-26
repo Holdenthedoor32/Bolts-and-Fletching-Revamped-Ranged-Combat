@@ -1,5 +1,6 @@
 package holdenthedoor.boltsfletching.client.mixin;
 
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import holdenthedoor.boltsfletching.ModItems;
@@ -17,7 +18,9 @@ import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Environment(EnvType.CLIENT)
@@ -82,4 +85,22 @@ public class ItemInHandRendererMixin {
             }
         }
     }
+
+    @ModifyConstant(
+            method = "renderArmWithItem",
+            constant = @Constant(floatValue = 20.0F)
+    )
+    private float syncBowHandPullbackSpeed(
+            float originalCritTicks,
+            @Local(argsOnly = true) AbstractClientPlayer player,
+            @Local(argsOnly = true) ItemStack stack
+    ) {
+        if (player.isUsingItem() && player.getUseItem() == stack && stack.getItem() instanceof BowItem) {
+            return (float) ModItems.getBowStats(stack.getItem()).critTicks();
+        }
+        return originalCritTicks;
+    }
+
+
+
 }
