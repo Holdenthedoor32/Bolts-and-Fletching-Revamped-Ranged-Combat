@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "bolts-and-fletching:item/hunting_crossbow"
+    "layer0": "bolts-and-fletching:item/hunting_crossbow_standby"
   },
   "display": {
     "thirdperson_righthand": {
@@ -23,6 +23,11 @@
       "rotation": [ -90, 0, 35 ],
       "translation": [ 1.13, 3.2, 1.13],
       "scale": [ 0.68, 0.68, 0.68 ]
+    },
+    "gui": {
+      "rotation": [ 0, 0, 0 ],
+      "translation": [ 0, 0, 0 ],
+      "scale": [ 0.9, 0.9, 0.9 ]
     }
   },
   "overrides": [

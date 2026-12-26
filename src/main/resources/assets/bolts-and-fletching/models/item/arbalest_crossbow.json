@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "bolts-and-fletching:item/arbalest_crossbow"
+    "layer0": "bolts-and-fletching:item/arbalest_crossbow_standby"
   },
   "display": {
     "thirdperson_righthand": {
