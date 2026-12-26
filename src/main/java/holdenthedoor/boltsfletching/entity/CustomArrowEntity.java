@@ -15,6 +15,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -149,22 +150,22 @@ public class CustomArrowEntity extends AbstractArrow {
         // 2. Swallowtail Arrow( +6 flat damage against Animals and WaterAnimals) & Broadhead (+2 vs Unarmored Mobs)
         double originalBaseDamage = this.getBaseDamage();
         double bonusDamage = 0.0;
-
         if (isSwallowtail && (target instanceof Animal || target instanceof WaterAnimal)) {
             bonusDamage = 5.0;
         } else if (isBroadhead && target instanceof LivingEntity livingTarget && livingTarget.getArmorValue() <= 0) {
-            bonusDamage = 2.5;
+            bonusDamage = 2.0;
         }
-
         if (bonusDamage > 0.0) {
             double speed = this.getDeltaMovement().length();
             if (speed > 0.0) {
-                this.setBaseDamage(originalBaseDamage + (bonusDamage / speed));
+                this.setBaseDamage(originalBaseDamage + (bonusDamage/speed));
             }
         }
-
         super.onHitEntity(result);
         this.setBaseDamage(originalBaseDamage);
+
+        // 3. Disable shields
+        this.tryDisableTargetShield(target);
     }
 
 
@@ -201,6 +202,24 @@ public class CustomArrowEntity extends AbstractArrow {
             ItemStack loaded = ItemStack.parseOptional(this.registryAccess(), compound.getCompound("CustomArrowItem"));
             this.setSyncedItemStack(loaded);
             this.applyArrowStats(loaded);
+        }
+    }
+
+    private void tryDisableTargetShield(Entity target) {
+        ItemStack weapon = this.getWeaponItem();
+        if (weapon.getItem() != ModItems.ARBALEST_CROSSBOW) {
+            return;
+        }
+
+        if (target instanceof LivingEntity livingTarget && livingTarget.isBlocking()) {
+            if (!this.level().isClientSide) {
+                if (livingTarget instanceof Player playerTarget) {
+                    playerTarget.disableShield();
+                } else {
+                    livingTarget.stopUsingItem();
+                    this.level().broadcastEntityEvent(livingTarget, (byte) 30);
+                }
+            }
         }
     }
 }

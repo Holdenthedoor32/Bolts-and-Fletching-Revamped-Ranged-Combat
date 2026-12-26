@@ -4,12 +4,14 @@ import holdenthedoor.boltsfletching.entity.ModEntities;
 import holdenthedoor.boltsfletching.menu.FletchingMenu;
 import holdenthedoor.boltsfletching.recipe.ModRecipes;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.level.block.Blocks;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,7 +27,7 @@ public class BoltsAndFletching implements ModInitializer {
 	@Override
 	public void onInitialize() {
 
-		// Initialize all modded items.
+		// Initialize all modded items and recipes and custom arrows and weapons.
 		ModBlocks.initialize();
 		ModItems.initialize();
 		ModRecipes.register();
@@ -47,6 +49,15 @@ public class BoltsAndFletching implements ModInitializer {
 				return InteractionResult.SUCCESS;
 			}
 			return InteractionResult.PASS;
+		});
+
+		// Detect if the player is being hit while charging a crossbow and cancel the charge.
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamageTaken, damageTaken, blocked) -> {
+			if (!blocked && damageTaken > 0.0F && entity.isUsingItem()) {
+				if (entity.getUseItem().getItem() instanceof CrossbowItem) {
+					entity.stopUsingItem();
+				}
+			}
 		});
 
 		LOGGER.info("Hello Fabric world!");

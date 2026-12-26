@@ -92,6 +92,7 @@ public class ModItems {
             float arrowVelocity,          // Initial velocity for arrows (Vanilla = 3.15F)
             float fireworkVelocity,       // Initial velocity for fireworks (Vanilla = 1.6F)
             double bonusBaseDamage,       // Flat damage added to arrow's base damage before velocity (Vanilla = 0.0)
+            double stealthBonusDamage,    // Flat damaged added when target hasn't noticed the player (Vanilla = 0.0)
             float inaccuracy,             // Spread/bloom in degrees (Vanilla = 1.0F; lower = more accurate)
             float releasePitch,           // Sound pitch modifier when fired (Vanilla = 1.0F)
             float drawSpeedMultiplier,    // Movement penalty while loading a crossbow (Vanilla = 0.2F, 20% movement)
@@ -100,9 +101,9 @@ public class ModItems {
             float velocityDamageExponent  // Changes arrow drop-off damage as it slows (Vanilla = 1.0F)
     ) {}
 
-    public static final CrossbowStats DEFAULT_CROSSBOW_STATS  = new CrossbowStats(25, 3.15F, 1.6F, 0.0, 1.0F, 1.0F, 0.2F, 0.99F, 0.6F, 1.0F);
-    public static final CrossbowStats HUNTING_CROSSBOW_STATS  = new CrossbowStats(20, 3.15F, 1.6F, 0.0, 0.9F, 1.1F, 0.425F, 0.95F, 0.6F, 0.85F);
-    public static final CrossbowStats ARBALEST_CROSSBOW_STATS  = new CrossbowStats(47, 4.00F, 2.5F, 0.0, 1.135F, 0.45F, 0.0F, 0.9975F, 0.8F, 1.0F);
+    public static final CrossbowStats DEFAULT_CROSSBOW_STATS  = new CrossbowStats(25, 3.15F, 1.6F, 0.0, 0.0, 1.0F, 1.0F, 0.2F, 0.99F, 0.6F, 1.0F);
+    public static final CrossbowStats HUNTING_CROSSBOW_STATS  = new CrossbowStats(20, 3.15F, 1.6F, 0.0, 4.0, 0.9F, 1.1F, 0.425F, 0.95F, 0.6F, 0.85F);
+    public static final CrossbowStats ARBALEST_CROSSBOW_STATS  = new CrossbowStats(47, 4.00F, 2.5F, 0.0, 0.0, 2.2F, 0.45F, 0.0F, 0.9975F, 0.8F, 1.0F);
 
     public static CrossbowStats getCrossbowStats(Item item) {
         if (item == HUNTING_CROSSBOW)  return HUNTING_CROSSBOW_STATS;
@@ -153,7 +154,7 @@ public class ModItems {
     public static final Item IRON_BROAD_ARROW = register(
             new CustomArrowItem(
                     new Item.Properties(),
-                    ArrowStats.of(2.0,
+                    ArrowStats.of(3.0,
                             ResourceLocation.fromNamespaceAndPath("bolts-and-fletching",
                                     "textures/entity/projectiles/iron_broad_arrow.png"))
             ),
@@ -162,7 +163,7 @@ public class ModItems {
     public static final Item IRON_BODKIN_ARROW = register(
             new CustomArrowItem(
                     new Item.Properties(),
-                    ArrowStats.of(2.0,
+                    ArrowStats.of(3.0,
                             ResourceLocation.fromNamespaceAndPath("bolts-and-fletching",
                                     "textures/entity/projectiles/iron_bodkin_arrow.png"))
             ),
@@ -171,7 +172,7 @@ public class ModItems {
     public static final Item IRON_SWALLOWTAIL_ARROW = register(
             new CustomArrowItem(
                     new Item.Properties(),
-                    ArrowStats.of(2.0,
+                    ArrowStats.of(3.0,
                             ResourceLocation.fromNamespaceAndPath("bolts-and-fletching",
                                     "textures/entity/projectiles/iron_swallowtail_arrow.png"))
             ),
@@ -180,7 +181,7 @@ public class ModItems {
     public static final Item DIAMOND_BROAD_ARROW = register(
             new CustomArrowItem(
                     new Item.Properties(),
-                    ArrowStats.of(2.0,
+                    ArrowStats.of(5.0,
                             ResourceLocation.fromNamespaceAndPath("bolts-and-fletching",
                                     "textures/entity/projectiles/diamond_broad_arrow.png"))
             ),
@@ -189,7 +190,7 @@ public class ModItems {
     public static final Item DIAMOND_BODKIN_ARROW = register(
             new CustomArrowItem(
                     new Item.Properties(),
-                    ArrowStats.of(2.0,
+                    ArrowStats.of(5.0,
                             ResourceLocation.fromNamespaceAndPath("bolts-and-fletching",
                                     "textures/entity/projectiles/diamond_bodkin_arrow.png"))
             ),
@@ -198,7 +199,7 @@ public class ModItems {
     public static final Item DIAMOND_SWALLOWTAIL_ARROW = register(
             new CustomArrowItem(
                     new Item.Properties(),
-                    ArrowStats.of(2.0,
+                    ArrowStats.of(5.0,
                             ResourceLocation.fromNamespaceAndPath("bolts-and-fletching",
                                     "textures/entity/projectiles/diamond_swallowtail_arrow.png"))
             ),

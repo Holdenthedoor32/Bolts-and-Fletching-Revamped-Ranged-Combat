@@ -4,10 +4,15 @@ import com.llamalad7.mixinextras.sugar.Local;
 import holdenthedoor.boltsfletching.ModItems;
 import holdenthedoor.boltsfletching.ModItems.CrossbowStats;
 import holdenthedoor.boltsfletching.entity.ArrowDragHolder;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.CrossbowItem;
@@ -22,13 +27,14 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(CrossbowItem.class)
 public class CrossbowMixin {
 
-    // 1. Custom charge duration (Quick Charge enchantment still scales off this automatically!)
+    // 1. Custom charge duration
     @Inject(method = "getChargeDuration", at = @At("HEAD"), cancellable = true)
     private static void applyCustomChargeDuration(ItemStack stack, LivingEntity entity, CallbackInfoReturnable<Integer> cir) {
         CrossbowStats stats = ModItems.getCrossbowStats(stack.getItem());
@@ -39,13 +45,11 @@ public class CrossbowMixin {
     }
 
     // 2. Custom arrow & firework velocity
-    @ModifyArg(
+    @ModifyVariable(
             method = "performShooting",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/item/CrossbowItem;shoot(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;Ljava/util/List;FFZLnet/minecraft/world/entity/LivingEntity;)V"
-            ),
-            index = 5 // The 'velocity' float parameter in ProjectileWeaponItem#shoot
+            at = @At("HEAD"),
+            argsOnly = true,
+            ordinal = 0
     )
     private float applyCustomVelocity(float originalVelocity, @Local(argsOnly = true) ItemStack weapon) {
         CrossbowStats stats = ModItems.getCrossbowStats(weapon.getItem());
@@ -58,16 +62,18 @@ public class CrossbowMixin {
     }
 
     // 3. Custom inaccuracy
-    @ModifyArg(
+    @ModifyVariable(
             method = "performShooting",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/world/item/CrossbowItem;shoot(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;Ljava/util/List;FFZLnet/minecraft/world/entity/LivingEntity;)V"
-            ),
-            index = 6 // The 'inaccuracy' float parameter in ProjectileWeaponItem#shoot
+            at = @At("HEAD"),
+            argsOnly = true,
+            ordinal = 1
     )
     private float applyCustomInaccuracy(float originalInaccuracy, @Local(argsOnly = true) ItemStack weapon) {
-        return ModItems.getCrossbowStats(weapon.getItem()).inaccuracy();
+        CrossbowStats stats = ModItems.getCrossbowStats(weapon.getItem());
+        if (stats == ModItems.DEFAULT_CROSSBOW_STATS) {
+            return originalInaccuracy;
+        }
+        return stats.inaccuracy();
     }
 
     // 4. Custom release sound pitch when firing
@@ -133,6 +139,43 @@ public class CrossbowMixin {
                         stats.arrowVelocity(),
                         stats.velocityDamageExponent()
                 );
+                dragHolder.boltsfletching$setStealthBonusDamage(stats.stealthBonusDamage());
+            }
+        }
+    }
+
+    // Prevent starting an Arbalest reload unless the off-hand is empty, an arrow, or a quiver
+    @Inject(
+            method = "use",
+            at = @At("HEAD"),
+            cancellable = true)
+    private void requireFreeOffhandToLoadArbalest(
+            Level level,
+            Player player,
+            InteractionHand hand,
+            CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir
+    ) {
+        ItemStack crossbowStack = player.getItemInHand(hand);
+
+        if (crossbowStack.is(ModItems.ARBALEST_CROSSBOW) && !CrossbowItem.isCharged(crossbowStack)) {
+            InteractionHand otherHand = (hand == InteractionHand.MAIN_HAND)
+                    ? InteractionHand.OFF_HAND
+                    : InteractionHand.MAIN_HAND;
+            ItemStack otherStack = player.getItemInHand(otherHand);
+
+            /*-------- UNCOMMENT ONCE QUIVER IS ADDED! ------------------------------------------v-v-v-v-v-v-v-v-v-v-v-v-v-vv-v-v-v-v-*/
+            boolean isAllowedOffhand = otherStack.isEmpty() || otherStack.is(ItemTags.ARROWS) /* || otherStack.is(ModItems.QUIVER) */;
+
+            // Actionbar message above hotbar
+            if (!isAllowedOffhand) {
+                if (!level.isClientSide) {
+                    player.displayClientMessage(
+                            Component.literal("Only a Quiver or Arrow can be in your off-hand to load!")
+                                    .withStyle(ChatFormatting.RED),
+                            true
+                    );
+                }
+                cir.setReturnValue(InteractionResultHolder.fail(crossbowStack));
             }
         }
     }
