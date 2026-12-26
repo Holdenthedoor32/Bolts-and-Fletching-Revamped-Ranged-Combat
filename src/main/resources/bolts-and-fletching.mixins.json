@@ -6,6 +6,7 @@
     "ArrowDragMixin",
     "ArrowMixin",
     "BowMixin",
+    "CrossbowMixin",
     "ExampleMixin"
   ],
   "injectors": {
