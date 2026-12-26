@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Item;
 
 public class ModItems {
@@ -70,6 +71,20 @@ public class ModItems {
         if (item == LONG_BOW)    return LONG_BOW_STATS;
         return DEFAULT_BOW_STATS;
     }
+
+    /*-------- Crossbow Types --------*/
+
+    public static final Item HUNTING_CROSSBOW = register(
+            new CrossbowItem(new Item.Properties()
+                    .durability(235)),
+            "hunting_crossbow"
+    );
+
+    public static final Item ARBALEST_CROSSBOW = register(
+            new CrossbowItem(new Item.Properties()
+                    .durability(455)),
+            "arbalest_crossbow"
+    );
 
     /*-------- Arrowhead Types --------*/
     public static final Item IRON_ARROWHEAD_FRAGMENT = register(
@@ -184,6 +199,14 @@ public class ModItems {
                 .register((itemGroup) -> itemGroup
                         .accept(ModItems.SHORT_BOW));
 
+        /*-------- Bow Types --------*/
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
+                .register((itemGroup) -> itemGroup
+                        .accept(ModItems.HUNTING_CROSSBOW));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
+                .register((itemGroup) -> itemGroup
+                        .accept(ModItems.ARBALEST_CROSSBOW));
+
         /*-------- Arrowhead Types --------*/
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
                 .register((itemGroup) -> itemGroup
@@ -235,11 +258,10 @@ public class ModItems {
                         .accept(ModItems.DIAMOND_SWALLOWTAIL_ARROW));
 
         // Add items to the fuel registry to give fuel a tick-lasting value.
-        /* FuelRegistry.INSTANCE.add(ModItems.EXAMPLE_ITEM, 300); */
         FuelRegistry.INSTANCE.add(ModItems.RECURVE_BOW, 300);
         FuelRegistry.INSTANCE.add(ModItems.LONG_BOW, 300);
         FuelRegistry.INSTANCE.add(ModItems.SHORT_BOW, 300);
-
-
+        FuelRegistry.INSTANCE.add(ModItems.HUNTING_CROSSBOW, 300);
+        FuelRegistry.INSTANCE.add(ModItems.ARBALEST_CROSSBOW, 300);
     }
 }
