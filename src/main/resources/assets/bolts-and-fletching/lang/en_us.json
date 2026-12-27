@@ -1,6 +1,18 @@
 {
+  "enchantment.bolts-and-fletching.scavenger": "Scavenger",
+  "tag.item.bolts-and-fletching.enchantable.scavenger": "Scavenger Enchantable",
+
+  "item.bolts-and-fletching.quiver": "Quiver",
+  "container.bolts-and-fletching.quiver": "Quiver",
+  "container.bolts-and-fletching.quiver.selected": "Click an arrow stack to select it",
+  "key.categories.bolts-and-fletching": "Bolts and Fletching",
+  "key.bolts-and-fletching.quiver_selector": "Open Quiver Selector",
+  "key.bolts-and-fletching.cycle_quiver_left": "Cycle Quiver Left",
+  "key.bolts-and-fletching.cycle_quiver_right": "Cycle Quiver Right",
+
   "container.fletching": "Fletching Table",
   "item.bolts-and-fletching.diamond_nugget": "Diamond Nugget",
+  "item.bolts-and-fletching.netherite_nugget": "Netherite Nugget",
 
   "item.bolts-and-fletching.recurve_bow": "Recurve Bow",
   "item.bolts-and-fletching.long_bow": "Longbow",
@@ -11,6 +23,7 @@
 
   "item.bolts-and-fletching.iron_arrowhead_fragment": "Iron Arrowhead Fragment",
   "item.bolts-and-fletching.diamond_arrowhead_fragment": "Diamond Arrowhead Fragment",
+  "item.bolts-and-fletching.netherite_arrowhead_fragment": "Netherite Arrowhead Fragment",
   "item.bolts-and-fletching.flint_arrowhead": "Flint Arrowhead",
   "item.bolts-and-fletching.iron_broad_arrowhead": "Iron Broad Arrowhead",
   "item.bolts-and-fletching.iron_bodkin_arrowhead": "Iron Bodkin Arrowhead",
@@ -18,10 +31,16 @@
   "item.bolts-and-fletching.diamond_broad_arrowhead": "Diamond Broad Arrowhead",
   "item.bolts-and-fletching.diamond_bodkin_arrowhead": "Diamond Bodkin Arrowhead",
   "item.bolts-and-fletching.diamond_swallowtail_arrowhead": "Diamond Swallowtail Arrowhead",
+  "item.bolts-and-fletching.netherite_broad_arrowhead": "Netherite Broad Arrowhead",
+  "item.bolts-and-fletching.netherite_bodkin_arrowhead": "Netherite Bodkin Arrowhead",
+  "item.bolts-and-fletching.netherite_swallowtail_arrowhead": "Netherite Swallowtail Arrowhead",
   "item.bolts-and-fletching.iron_broad_arrow": "Iron Broad Arrow",
   "item.bolts-and-fletching.iron_bodkin_arrow": "Iron Bodkin Arrow",
   "item.bolts-and-fletching.iron_swallowtail_arrow": "Iron Swallowtail Arrow",
   "item.bolts-and-fletching.diamond_broad_arrow": "Diamond Broad Arrow",
   "item.bolts-and-fletching.diamond_bodkin_arrow": "Diamond Bodkin Arrow",
-  "item.bolts-and-fletching.diamond_swallowtail_arrow": "Diamond Swallowtail Arrow"
+  "item.bolts-and-fletching.diamond_swallowtail_arrow": "Diamond Swallowtail Arrow",
+  "item.bolts-and-fletching.netherite_broad_arrow": "Netherite Broad Arrow",
+  "item.bolts-and-fletching.netherite_bodkin_arrow": "Netherite Bodkin Arrow",
+  "item.bolts-and-fletching.netherite_swallowtail_arrow": "Netherite Swallowtail Arrow"
 }

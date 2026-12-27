@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " #o",
+    "#xo",
+    " #o"
+  ],
+  "key": {
+    "#": {"item": "minecraft:stick"},
+    "o": {"item": "minecraft:string"},
+    "x": {"item": "minecraft:iron_ingot"}
+
+  },
+  "result": {
+    "id": "bolts-and-fletching:recurve_bow"
+  }
+}

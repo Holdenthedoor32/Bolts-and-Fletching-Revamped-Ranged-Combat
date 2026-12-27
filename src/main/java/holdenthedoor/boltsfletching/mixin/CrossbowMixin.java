@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import holdenthedoor.boltsfletching.ModItems;
 import holdenthedoor.boltsfletching.ModItems.CrossbowStats;
 import holdenthedoor.boltsfletching.entity.ArrowDragHolder;
+import holdenthedoor.boltsfletching.entity.CustomArrowEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -110,6 +111,20 @@ public class CrossbowMixin {
         CURRENT_CROSSBOW.remove();
     }
 
+    // Tighten Multishot spread angle from vanilla 10.0° down to 2.75°
+    @ModifyVariable(
+            method = "shootProjectile",
+            at = @At("HEAD"),
+            argsOnly = true,
+            ordinal = 2 // 3rd float parameter in shootProjectile: 'angle'
+    )
+    private float tightenMultishotAngle(float originalAngle) {
+        if (originalAngle != 0.0F) {
+            return originalAngle * (3.25F / 10.0F);
+        }
+        return originalAngle;
+    }
+
     @Inject(
             method = "shootProjectile",
             at = @At("TAIL")
@@ -125,6 +140,15 @@ public class CrossbowMixin {
             CallbackInfo ci
     ) {
         if (projectile instanceof AbstractArrow arrow) {
+            // Convert Multishot side arrows (index 1 & 2) into unrecoverable Crude arrows
+            if (index != 0) {
+                if (arrow instanceof CustomArrowEntity customArrow) {
+                    customArrow.setSyncedItemStack(new ItemStack(Items.ARROW));
+                }
+                arrow.setBaseDamage(1.0);
+                arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
+            }
+
             ItemStack crossbowStack = CURRENT_CROSSBOW.get();
             CrossbowStats stats = ModItems.getCrossbowStats(crossbowStack.getItem());
 
@@ -163,8 +187,7 @@ public class CrossbowMixin {
                     : InteractionHand.MAIN_HAND;
             ItemStack otherStack = player.getItemInHand(otherHand);
 
-            /*-------- UNCOMMENT ONCE QUIVER IS ADDED! ------------------------------------------v-v-v-v-v-v-v-v-v-v-v-v-v-vv-v-v-v-v-*/
-            boolean isAllowedOffhand = otherStack.isEmpty() || otherStack.is(ItemTags.ARROWS) /* || otherStack.is(ModItems.QUIVER) */;
+            boolean isAllowedOffhand = otherStack.isEmpty() || otherStack.is(ItemTags.ARROWS)  || otherStack.is(ModItems.QUIVER);
 
             // Actionbar message above hotbar
             if (!isAllowedOffhand) {

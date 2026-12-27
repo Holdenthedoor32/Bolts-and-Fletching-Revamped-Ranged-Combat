@@ -3,9 +3,12 @@
   "values": [
     "bolts-and-fletching:iron_broad_arrow",
     "bolts-and-fletching:diamond_broad_arrow",
+    "bolts-and-fletching:netherite_broad_arrow",
     "bolts-and-fletching:iron_bodkin_arrow",
     "bolts-and-fletching:diamond_bodkin_arrow",
+    "bolts-and-fletching:netherite_bodkin_arrow",
     "bolts-and-fletching:iron_swallowtail_arrow",
-    "bolts-and-fletching:diamond_swallowtail_arrow"
+    "bolts-and-fletching:diamond_swallowtail_arrow",
+    "bolts-and-fletching:netherite_swallowtail_arrow"
   ]
 }

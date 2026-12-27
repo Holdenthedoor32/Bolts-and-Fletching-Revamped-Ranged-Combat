@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    " ##",
+    "  #"
+  ],
+  "key": {
+    "#": {"item": "bolts-and-fletching:netherite_arrowhead_fragment"}
+  },
+  "result": {
+    "id": "bolts-and-fletching:netherite_broad_arrowhead"
+  }
+}

@@ -3,11 +3,19 @@
   "package": "holdenthedoor.boltsfletching.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AbstractSkeletonMixin",
     "ArrowDragMixin",
     "ArrowMixin",
     "BowMixin",
     "CrossbowMixin",
-    "ExampleMixin"
+    "EnchantmentMixin",
+    "ExampleMixin",
+    "FletcherTradeMixin",
+    "LivingEntityMixin",
+    "LootTableMixin",
+    "PlayerQuiverMixin",
+    "ProjectileWeaponQuiverMixin",
+    "RangedBowAttackGoalAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

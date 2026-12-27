@@ -1,6 +1,7 @@
 package holdenthedoor.boltsfletching.entity;
 
 import holdenthedoor.boltsfletching.ModItems;
+import holdenthedoor.boltsfletching.arrow.ArrowRecovery;
 import holdenthedoor.boltsfletching.arrow.ArrowStats;
 import holdenthedoor.boltsfletching.arrow.CustomArrowItem;
 import net.minecraft.core.registries.Registries;
@@ -28,6 +29,8 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+
+import static java.util.Objects.requireNonNullElse;
 
 public class CustomArrowEntity extends AbstractArrow {
 
@@ -101,14 +104,18 @@ public class CustomArrowEntity extends AbstractArrow {
         Entity target = result.getEntity();
 
         boolean isSwallowtail = arrowItem == ModItems.IRON_SWALLOWTAIL_ARROW
-                || arrowItem == ModItems.DIAMOND_SWALLOWTAIL_ARROW;
+                || arrowItem == ModItems.DIAMOND_SWALLOWTAIL_ARROW
+                || arrowItem == ModItems.NETHERITE_SWALLOWTAIL_ARROW;
         boolean isBodkin = arrowItem == ModItems.IRON_BODKIN_ARROW
-                || arrowItem == ModItems.DIAMOND_BODKIN_ARROW;
+                || arrowItem == ModItems.DIAMOND_BODKIN_ARROW
+                || arrowItem == ModItems.NETHERITE_BODKIN_ARROW;
         boolean isBroadhead = arrowItem == ModItems.IRON_BROAD_ARROW
-                || arrowItem == ModItems.DIAMOND_BROAD_ARROW;
+                || arrowItem == ModItems.DIAMOND_BROAD_ARROW
+                || arrowItem == ModItems.NETHERITE_BROAD_ARROW;
 
         // 1. Bodkin Arrow: Bypasses armor using your custom DamageType
         if (isBodkin) {
+            boolean blockedByShield = target instanceof LivingEntity living && living.isBlocking();
             double speed = this.getDeltaMovement().length();
             float damage = (float) Mth.clamp(speed * this.getBaseDamage(), 0.0, Integer.MAX_VALUE);
             if (this.isCritArrow()) {
@@ -122,7 +129,10 @@ public class CustomArrowEntity extends AbstractArrow {
                     shooter != null ? shooter : this
             );
 
-            if (target.hurt(bodkinSource, damage)) {
+            if (!blockedByShield && target.hurt(bodkinSource, damage)) {
+                if (target instanceof LivingEntity livingTarget) {
+                    ArrowRecovery.tryStoreArrowOnHit(livingTarget, this, this.getSyncedItemStack());
+                }
                 if (target instanceof LivingEntity livingTarget) {
                     if (!this.level().isClientSide) {
                         livingTarget.setArrowCount(livingTarget.getArrowCount() + 1);
@@ -134,6 +144,9 @@ public class CustomArrowEntity extends AbstractArrow {
                     this.discard();
                 }
             } else {
+                // Disables shields
+                this.tryDisableTargetShield(target);
+
                 this.setDeltaMovement(this.getDeltaMovement().scale(-0.1));
                 this.setYRot(this.getYRot() + 180.0F);
                 this.yRotO += 180.0F;
@@ -163,9 +176,11 @@ public class CustomArrowEntity extends AbstractArrow {
         }
         super.onHitEntity(result);
         this.setBaseDamage(originalBaseDamage);
-
-        // 3. Disable shields
         this.tryDisableTargetShield(target);
+
+        if (target instanceof LivingEntity livingTarget && (this.isRemoved() || this.getPierceLevel() > 0)) {
+            ArrowRecovery.tryStoreArrowOnHit(livingTarget, this, this.getSyncedItemStack());
+        }
     }
 
 
@@ -206,8 +221,8 @@ public class CustomArrowEntity extends AbstractArrow {
     }
 
     private void tryDisableTargetShield(Entity target) {
-        ItemStack weapon = this.getWeaponItem();
-        if (weapon.getItem() != ModItems.ARBALEST_CROSSBOW) {
+        ItemStack weapon = requireNonNullElse(this.getWeaponItem(), ItemStack.EMPTY);
+        if (!weapon.is(ModItems.ARBALEST_CROSSBOW)) {
             return;
         }
 

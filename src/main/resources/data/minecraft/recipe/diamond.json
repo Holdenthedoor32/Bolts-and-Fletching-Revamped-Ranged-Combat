@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {"item": "bolts-and-fletching:diamond_nugget"}
+  },
+  "result": {
+    "id": "minecraft:diamond"
+  }
+}

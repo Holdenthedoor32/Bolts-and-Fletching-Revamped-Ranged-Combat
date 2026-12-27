@@ -2,15 +2,13 @@ package holdenthedoor.boltsfletching;
 
 import holdenthedoor.boltsfletching.arrow.ArrowStats;
 import holdenthedoor.boltsfletching.arrow.CustomArrowItem;
+import holdenthedoor.boltsfletching.quiver.QuiverItem;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.BowItem;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.CrossbowItem;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.*;
 
 public class ModItems {
     public static Item register(Item item, String id) {
@@ -20,27 +18,36 @@ public class ModItems {
         return Registry.register(BuiltInRegistries.ITEM, itemID, item);
     }
 
+    public static final Item QUIVER = register(
+            new QuiverItem(new Item.Properties().stacksTo(1)),
+            "quiver"
+    );
+
     public static final Item DIAMOND_NUGGET = register(
             new Item(new Item.Properties()),
             "diamond_nugget"
+    );
+    static final Item NETHERITE_NUGGET = register(
+            new Item(new Item.Properties().fireResistant()),
+            "netherite_nugget"
     );
 
     /*-------- Bow Types --------*/
     public static final Item RECURVE_BOW = register(
             new BowItem(new Item.Properties()
-                    .durability(384)),
+                    .durability(414)),
             "recurve_bow"
     );
 
     public static final Item LONG_BOW = register(
             new BowItem(new Item.Properties()
-                    .durability(326)),
+                    .durability(366)),
             "long_bow"
     );
 
     public static final Item SHORT_BOW = register(
             new BowItem(new Item.Properties()
-                    .durability(348)),
+                    .durability(372)),
             "short_bow"
     );
 
@@ -76,13 +83,13 @@ public class ModItems {
 
     public static final Item HUNTING_CROSSBOW = register(
             new CrossbowItem(new Item.Properties()
-                    .durability(362)),
+                    .durability(396)),
             "hunting_crossbow"
     );
 
     public static final Item ARBALEST_CROSSBOW = register(
             new CrossbowItem(new Item.Properties()
-                    .durability(525)),
+                    .durability(545)),
             "arbalest_crossbow"
     );
 
@@ -120,6 +127,10 @@ public class ModItems {
             new Item(new Item.Properties()),
             "diamond_arrowhead_fragment"
     );
+    public static final Item NETHERITE_ARROWHEAD_FRAGMENT = register(
+            new Item(new Item.Properties().fireResistant()),
+            "netherite_arrowhead_fragment"
+    );
 
     public static final Item FLINT_ARROWHEAD = register(
             new Item(new Item.Properties()),
@@ -148,6 +159,18 @@ public class ModItems {
     public static final Item DIAMOND_SWALLOWTAIL_ARROWHEAD = register(
             new Item(new Item.Properties()),
             "diamond_swallowtail_arrowhead"
+    );
+    public static final Item NETHERITE_BROAD_ARROWHEAD = register(
+            new Item(new Item.Properties().fireResistant()),
+            "netherite_broad_arrowhead"
+    );
+    public static final Item NETHERITE_BODKIN_ARROWHEAD = register(
+            new Item(new Item.Properties().fireResistant()),
+            "netherite_bodkin_arrowhead"
+    );
+    public static final Item NETHERITE_SWALLOWTAIL_ARROWHEAD = register(
+            new Item(new Item.Properties().fireResistant()),
+            "netherite_swallowtail_arrowhead"
     );
 
     /*-------- Arrow Types --------*/
@@ -205,82 +228,85 @@ public class ModItems {
             ),
             "diamond_swallowtail_arrow"
     );
+    public static final Item NETHERITE_BROAD_ARROW = register(
+            new CustomArrowItem(
+                    new Item.Properties().fireResistant(),
+                    ArrowStats.of(7.0,
+                            ResourceLocation.fromNamespaceAndPath("bolts-and-fletching",
+                                    "textures/entity/projectiles/netherite_broad_arrow.png"))
+            ),
+            "netherite_broad_arrow"
+    );
+    public static final Item NETHERITE_BODKIN_ARROW = register(
+            new CustomArrowItem(
+                    new Item.Properties().fireResistant(),
+                    ArrowStats.of(7.0,
+                            ResourceLocation.fromNamespaceAndPath("bolts-and-fletching",
+                                    "textures/entity/projectiles/netherite_bodkin_arrow.png"))
+            ),
+            "netherite_bodkin_arrow"
+    );
+    public static final Item NETHERITE_SWALLOWTAIL_ARROW = register(
+            new CustomArrowItem(
+                    new Item.Properties().fireResistant(),
+                    ArrowStats.of(7.0,
+                            ResourceLocation.fromNamespaceAndPath("bolts-and-fletching",
+                                    "textures/entity/projectiles/netherite_swallowtail_arrow.png"))
+            ),
+            "netherite_swallowtail_arrow"
+    );
 
     public static void initialize() {
         // Add items to the Creative menu.
 
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.DIAMOND_NUGGET));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register((itemGroup) -> {
+            itemGroup.accept(ModItems.QUIVER);
 
-        /*-------- Bow Types --------*/
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.RECURVE_BOW));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.LONG_BOW));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.SHORT_BOW));
+            /*-------- Bow Types --------*/
+            itemGroup.accept(ModItems.RECURVE_BOW);
+            itemGroup.accept(ModItems.LONG_BOW);
+            itemGroup.accept(ModItems.SHORT_BOW);
 
-        /*-------- Bow Types --------*/
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.HUNTING_CROSSBOW));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.ARBALEST_CROSSBOW));
+            /*-------- Crossbow Types --------*/
+            itemGroup.accept(ModItems.HUNTING_CROSSBOW);
+            itemGroup.accept(ModItems.ARBALEST_CROSSBOW);
 
-        /*-------- Arrowhead Types --------*/
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.IRON_ARROWHEAD_FRAGMENT));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.DIAMOND_ARROWHEAD_FRAGMENT));
+            /*-------- Arrow Types --------*/
+            itemGroup.accept(ModItems.IRON_BROAD_ARROW);
+            itemGroup.accept(ModItems.IRON_BODKIN_ARROW);
+            itemGroup.accept(ModItems.IRON_SWALLOWTAIL_ARROW);
+            itemGroup.accept(ModItems.DIAMOND_BROAD_ARROW);
+            itemGroup.accept(ModItems.DIAMOND_BODKIN_ARROW);
+            itemGroup.accept(ModItems.DIAMOND_SWALLOWTAIL_ARROW);
+            itemGroup.accept(ModItems.NETHERITE_BROAD_ARROW);
+            itemGroup.accept(ModItems.NETHERITE_BODKIN_ARROW);
+            itemGroup.accept(ModItems.NETHERITE_SWALLOWTAIL_ARROW);
+        });
 
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.FLINT_ARROWHEAD));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.IRON_BROAD_ARROWHEAD));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.IRON_BODKIN_ARROWHEAD));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.IRON_SWALLOWTAIL_ARROWHEAD));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.DIAMOND_BROAD_ARROWHEAD));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.DIAMOND_BODKIN_ARROWHEAD));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.DIAMOND_SWALLOWTAIL_ARROWHEAD));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register((itemGroup) -> {
+            itemGroup.accept(ModItems.DIAMOND_NUGGET);
+            itemGroup.accept(ModItems.NETHERITE_NUGGET);
 
-        /*-------- Arrow Types --------*/
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.IRON_BROAD_ARROW));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.IRON_BODKIN_ARROW));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.IRON_SWALLOWTAIL_ARROW));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.DIAMOND_BROAD_ARROW));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.DIAMOND_BODKIN_ARROW));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
-                .register((itemGroup) -> itemGroup
-                        .accept(ModItems.DIAMOND_SWALLOWTAIL_ARROW));
+            /*-------- Arrowhead Types --------*/
+            itemGroup.accept(ModItems.IRON_ARROWHEAD_FRAGMENT);
+            itemGroup.accept(ModItems.DIAMOND_ARROWHEAD_FRAGMENT);
+            itemGroup.accept(ModItems.NETHERITE_ARROWHEAD_FRAGMENT);
+
+            itemGroup.accept(ModItems.FLINT_ARROWHEAD);
+            itemGroup.accept(ModItems.IRON_BROAD_ARROWHEAD);
+            itemGroup.accept(ModItems.IRON_BODKIN_ARROWHEAD);
+            itemGroup.accept(ModItems.IRON_SWALLOWTAIL_ARROWHEAD);
+            itemGroup.accept(ModItems.DIAMOND_BROAD_ARROWHEAD);
+            itemGroup.accept(ModItems.DIAMOND_BODKIN_ARROWHEAD);
+            itemGroup.accept(ModItems.DIAMOND_SWALLOWTAIL_ARROWHEAD);
+            itemGroup.accept(ModItems.NETHERITE_BROAD_ARROWHEAD);
+            itemGroup.accept(ModItems.NETHERITE_BODKIN_ARROWHEAD);
+            itemGroup.accept(ModItems.NETHERITE_SWALLOWTAIL_ARROWHEAD);
+
+            // Remove Bow and Crossbow from Creative Menu.
+            itemGroup.getDisplayStacks().removeIf(stack -> stack.is(Items.BOW) || stack.is(Items.CROSSBOW));
+            itemGroup.getSearchTabStacks().removeIf(stack -> stack.is(Items.BOW) || stack.is(Items.CROSSBOW));
+        });
 
         // Add items to the fuel registry to give fuel a tick-lasting value.
         FuelRegistry.INSTANCE.add(ModItems.RECURVE_BOW, 300);

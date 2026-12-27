@@ -1,0 +1,20 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "translate": "enchantment.bolts-and-fletching.scavenger"
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 12
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 13
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#bolts-and-fletching:enchantable/scavenger",
+  "weight": 8
+}

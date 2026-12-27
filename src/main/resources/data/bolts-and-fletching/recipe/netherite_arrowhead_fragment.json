@@ -1,0 +1,10 @@
+{
+  "type": "bolts-and-fletching:fletching",
+  "ingredient": [{
+    "item": "bolts-and-fletching:netherite_nugget"
+  }],
+  "result": {
+    "id": "bolts-and-fletching:netherite_arrowhead_fragment",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "bolts-and-fletching:item/netherite_swallowtail_arrowhead"
+  }
+}

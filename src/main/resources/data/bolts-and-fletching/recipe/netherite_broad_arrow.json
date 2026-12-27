@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "o",
+    "x"
+  ],
+  "key": {
+    "#": {"item": "bolts-and-fletching:netherite_broad_arrowhead"},
+    "o": {"item": "minecraft:stick"},
+    "x": {"item": "minecraft:feather"}
+
+  },
+  "result": {
+    "id": "bolts-and-fletching:netherite_broad_arrow",
+    "count": 4
+  }
+}
